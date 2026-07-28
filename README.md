@@ -20,6 +20,32 @@ Verify:
 openclaw plugins inspect web-scraper --runtime   # lists the 3 tools
 ```
 
+## Giving it a URL
+
+Three routes, in increasing order of setup.
+
+**1. Straight from the shell, no model needed.** The tool handlers are runtime free, so the bundled CLI calls them directly:
+
+```bash
+./bin/scrape.mjs https://example.com
+./bin/scrape.mjs https://example.com --field price=.price --field tags=.tag*
+./bin/scrape.mjs https://example.com/docs/ --crawl --pages 50 --depth 3 --out docs-run
+./bin/scrape.mjs https://example.com --discover
+./bin/scrape.mjs https://example.com --json | jq .metadata
+```
+
+`--field name=selector`, `@attr` to read an attribute, trailing `*` for all matches. `--help` lists the rest.
+
+**2. Through the OpenClaw agent.** Needs a model provider authed and the gateway running, then the agent picks the tool from a plain sentence:
+
+```bash
+openclaw gateway run &
+openclaw chat                                             # then: scrape https://example.com
+openclaw agent --message "scrape https://example.com and list the headings"
+```
+
+**3. Through a chat channel.** With Telegram, WhatsApp or Slack configured via `openclaw channels add`, message the bot a URL and ask it to scrape.
+
 ## Tools
 
 ### `scrape_page`

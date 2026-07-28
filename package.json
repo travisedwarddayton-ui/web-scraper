@@ -12,7 +12,8 @@
   "files": [
     "dist",
     "openclaw.plugin.json",
-    "README.md"
+    "README.md",
+    "bin"
   ],
   "peerDependencies": {
     "openclaw": ">=2026.5.17"
@@ -29,5 +30,8 @@
     "extensions": [
       "./dist/index.js"
     ]
+  },
+  "bin": {
+    "openclaw-scrape": "./bin/scrape.mjs"
   }
 }
