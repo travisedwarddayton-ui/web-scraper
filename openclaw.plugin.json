@@ -1,0 +1,69 @@
+{
+  "id": "web-scraper",
+  "name": "Web Scraper",
+  "description": "Scrape a page or crawl a whole site from a URL: structured metadata, readable markdown, CSS-selector fields, tables, JSON-LD, and links.",
+  "version": "0.1.0",
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "userAgent": {
+        "type": "string",
+        "description": "User-Agent sent with every request."
+      },
+      "timeoutMs": {
+        "type": "integer",
+        "minimum": 1000,
+        "maximum": 300000,
+        "description": "Per-request timeout (default 30000)."
+      },
+      "maxBytes": {
+        "type": "integer",
+        "minimum": 1024,
+        "maximum": 50000000,
+        "description": "Max bytes read per response (default 2000000)."
+      },
+      "maxRetries": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 5,
+        "description": "Retries for 429/5xx/network errors (default 2)."
+      },
+      "respectRobots": {
+        "type": "boolean",
+        "description": "Honour robots.txt (default true)."
+      },
+      "minDelayMs": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 60000,
+        "description": "Minimum gap between requests to the same host (default 500)."
+      },
+      "concurrency": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 32,
+        "description": "Parallel requests across hosts during a crawl (default 4)."
+      },
+      "maxPages": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100000,
+        "description": "Hard ceiling on pages per crawl (default 200)."
+      },
+      "outputDir": {
+        "type": "string",
+        "description": "Directory for NDJSON crawl output (default <tmp>/openclaw-web-scraper)."
+      }
+    }
+  },
+  "activation": {
+    "onStartup": true
+  },
+  "contracts": {
+    "tools": [
+      "scrape_page",
+      "crawl_site",
+      "discover_urls"
+    ]
+  }
+}
